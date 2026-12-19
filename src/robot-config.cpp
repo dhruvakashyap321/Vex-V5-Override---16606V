@@ -16,10 +16,10 @@ vex::brain Brain;
 vex::controller Controller(vex::controllerType::primary);
 vex::motor LB(vex::PORT5, vex::gearSetting::ratio6_1, true); //Left Back Motor
 vex::motor LM(vex::PORT3,  vex::gearSetting::ratio6_1, true); //Left Middle Motor
-vex::motor LF(vex::PORT1, vex::gearSetting::ratio6_1, true); //Left Front Motor
+vex::motor LF(vex::PORT1, vex::gearSetting::ratio18_1, true); //Left Front Motor
 vex::motor RB(vex::PORT6, vex::gearSetting::ratio6_1, false); //Right Back Motor
 vex::motor RM(vex::PORT4, vex::gearSetting::ratio6_1, false); //Right Middle Motor
-vex::motor RF(vex::PORT2, vex::gearSetting::ratio6_1, false); //Right Front Motor
+vex::motor RF(vex::PORT2, vex::gearSetting::ratio18_1, false); //Right Front Motor
 
 
 vex::motor_group leftDrive(LF, LM, LB);

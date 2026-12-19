@@ -6,5 +6,5 @@
 // Original template values
 // void drivePID(double targetInches, double kP = 6, double kI = 0.15, double kD = 0.05);
 
-void drivePID(double targetInches, double kP = 5, double kI = 0, double kD = 1);
+void drivePID(double targetInches, double kP = 5, double kI = 0, double kD = 0.25);
 void turnPID(double targetAngle, double kP = 0.5, double kI = 0.005, double kD = 0.04);

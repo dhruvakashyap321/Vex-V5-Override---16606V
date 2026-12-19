@@ -23,8 +23,8 @@ void drivePID(double targetInches, double kP, double kI, double kD) {
 
   while (fabs(error) > 0.5) { //Keep running until you’re within 0.5 inches of your target
     
-    double leftAvg = (LF.position(degrees) + LM.position(degrees) + LB.position(degrees)) / 3.0;
-    double rightAvg = (RF.position(degrees) + RM.position(degrees) + RB.position(degrees)) / 3.0;
+    double leftAvg = ( LM.position(degrees) + LB.position(degrees)) / 2.0;
+    double rightAvg = ( RM.position(degrees) + RB.position(degrees)) / 2.0;
 
     double inchesTravelled = degreesToInches((leftAvg + rightAvg) / 2.0);
 
@@ -45,7 +45,7 @@ void drivePID(double targetInches, double kP, double kI, double kD) {
     if (power > 100) power = 100;
     if (power < -100) power = -100;
 
-    spinDT(power * 0.7);
+    spinDT(power * 0.85);
 
     task::sleep(20); // small loop delay
   }

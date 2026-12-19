@@ -61,7 +61,7 @@ void skillsAuton() {
   drivePID(-6);
   Lift1.spinFor(forward, 100, degrees, 100, velocityUnits::pct, false);
   Lift2.spinFor(forward, 100, degrees, 100, velocityUnits::pct, true);
-  turnPID(47)
+  turnPID(47);
 
 }
 
