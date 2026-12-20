@@ -4,7 +4,8 @@
 
 
 //Autons//
-void rightAuton();
+void pidTuning();
+void rightSideSinglePinAuton();
 void classAuton();
 void skillsAuton();
 void leftAuton();

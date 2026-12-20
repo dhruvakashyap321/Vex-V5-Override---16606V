@@ -62,7 +62,8 @@ void autonomous(void) {
   switch (getSelectedAuton()) {
 
     case 0:
-      rightAuton();
+      pidTuning();
+      // rightSideSinglePinAuton();
       break;
 
     case 1:

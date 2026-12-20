@@ -7,9 +7,11 @@
 
 using namespace vex;
 
-void rightAuton() {
-  drivePID(24);
-  /* 
+void pidTuning() {
+  drivePID(15);
+}
+
+void rightSideSinglePinAuton() {
   // 1. (Pass) Scores match load pin
   // 2. (Fail) Pick up the next pin
   Lift1.spinFor(reverse, 250, degrees, 100, velocityUnits::pct, false);
@@ -43,7 +45,6 @@ void rightAuton() {
   drivePID(12);
   drivePID(-20);
   drivePID(30);
-  */
 }
 
 void classAuton() {

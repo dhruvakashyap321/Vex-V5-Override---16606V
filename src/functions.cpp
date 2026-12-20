@@ -38,9 +38,22 @@ void spinLeftDT(double velocity) {
     leftDrive.spin(forward, velocity, percent);
 }
 
+void spinleftDTVoltage(double voltage) {
+    leftDrive.spin(forward, voltage, voltageUnits::volt);
+}
+
+void spinRightDTVoltage(double voltage) {
+    rightDrive.spin(forward, voltage, voltageUnits::volt);
+}
+
 void spinDT(double velocity) {
     spinRightDT(velocity);
     spinLeftDT(velocity);
+}
+
+void spinDTVoltage(double voltage) {
+    spinRightDTVoltage(voltage);
+    spinleftDTVoltage(voltage);
 }
 
 void spinDTPosition(double rpmVelocity, double targetInches){

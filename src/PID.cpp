@@ -9,11 +9,12 @@ using namespace vex;
 
 
 //PID function for forwards/backwards motion
-void drivePID(double targetInches, double kP, double kI, double kD) {
+void drivePID(double targetInches, double kP, double kI, double kD, double kDistanceScaling) {
 
   setDTPosition(0); //reset encoders
 
-  double error = targetInches;
+  double scaledTargetInches = targetInches * kDistanceScaling;
+  double error = scaledTargetInches;
   double integral = 0;
   double derivative = 0;
 
@@ -28,7 +29,7 @@ void drivePID(double targetInches, double kP, double kI, double kD) {
 
     double inchesTravelled = degreesToInches((leftAvg + rightAvg) / 2.0);
 
-    error = targetInches - inchesTravelled;
+    error = scaledTargetInches - inchesTravelled;
 
     integral += error * 0.020; //add to the integral sum to sum up error over time
 
@@ -45,7 +46,7 @@ void drivePID(double targetInches, double kP, double kI, double kD) {
     if (power > 100) power = 100;
     if (power < -100) power = -100;
 
-    spinDT(power * 0.85);
+    spinDTVoltage(power);
 
     task::sleep(20); // small loop delay
   }

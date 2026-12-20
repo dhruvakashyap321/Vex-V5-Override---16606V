@@ -17,6 +17,7 @@ void spinDT(double velocity);
 void stopDT();
 void spinRightDT(double velocity);
 void spinLeftDT(double velocity);
+void spinDTVoltage(double voltage);
 void spinDTPosition(double velocity, double targetInches);
 void turnForTime(double velocity, double time);
 void runIntake();
